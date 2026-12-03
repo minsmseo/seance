@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync README points table with devices.yaml",
+      "trigger": "PostFileSave",
+      "description": "On save of apps/*/devices.yaml, verify the app README points table matches and update it if not.",
+      "matcher": "apps[\\\\/][^\\\\/]+[\\\\/]devices\\.yaml$",
+      "action": {
+        "type": "agent",
+        "prompt": "A devices.yaml under apps/ was just saved. Read that file and the README.md in the same app folder. Check that the points table in the README matches the file: point names, addresses, types, units, scales and labels. If it does not match, update only the README points table to match. Change nothing else, in the README or elsewhere. Keep ASCII characters only. If the table already matches, make no edit and say nothing beyond a one-line confirmation."
+      }
+    }
+  ]
+}

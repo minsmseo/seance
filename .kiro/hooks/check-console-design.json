@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check console files against design rules",
+      "trigger": "PostFileSave",
+      "description": "On save of console.css or console.js, report violations of design.md. Report only, never fix.",
+      "matcher": "skeleton[\\\\/]seance[\\\\/]console[\\\\/]console\\.(css|js)$",
+      "action": {
+        "type": "agent",
+        "prompt": "console.css or console.js under skeleton/seance/console/ was just saved. Read the saved file and .kiro/steering/design.md, then check: (1) Only the color tokens listed in design.md are used. In CSS, the hex values appear only in the :root definitions and every other color uses var(--token). Flag any other hex, rgb(), hsl() or named color, and any use of a var() that is not a listed token. In JS, flag hard-coded colors. (2) No heading or button text contains parentheses, in the file's strings or markup. (3) No device or point name from any apps/*/devices.yaml appears in the file. Read those yaml files to get the names. Report each violation with file, line and the rule it breaks. If there are none, reply with a one-line confirmation. Do NOT edit any file and do not offer to fix automatically."
+      }
+    }
+  ]
+}
